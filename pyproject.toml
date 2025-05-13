@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tnt_viewx"
-version = "0.1"
+version = "0.3"
 dependencies = [
     "django>=5.1",
     "django-formtools>=2.5.1",

@@ -4,8 +4,8 @@ from django.contrib.auth.decorators import login_required
 from django.forms import modelform_factory
 from django.urls import reverse_lazy
 
-from generics import generic_views as g
-from generics.forms import GenericForm
+from viewx import generic_views as g
+from viewx.forms import GenericForm
 
 
 def get_model_title(model_name):

@@ -1,8 +1,8 @@
 from django.apps import AppConfig
 
 
-class GenericAppConfig(AppConfig):
+class ViewxAppConfig(AppConfig):
 
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'generics'
-    label = 'Genericos'
+    name = 'viewx'
+    label = 'Vistas'

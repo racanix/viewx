@@ -8,7 +8,7 @@ from django_tables2 import SingleTableView
 from django_tables2.export.views import ExportMixin
 import django_tables2 as tables
 
-from generics.utils.table_factory import table_factory_v2
+from viewx.utils.table_factory import table_factory_v2
 
 
 class BaseViewMixin:
@@ -106,7 +106,7 @@ class ListView(PermissionViewMixin, BaseViewMixin, ExportMixin, SingleTableView)
     """
 
     # Por default establece una plantilla generica.
-    template_name = 'generics/list.html'
+    template_name = 'viewx/list.html'
 
     # Registros a mostrar por página.
     paginate_by = 100
@@ -198,7 +198,7 @@ class ListView(PermissionViewMixin, BaseViewMixin, ExportMixin, SingleTableView)
         )
 
     def get_options_template_column(self):
-        return 'generics/options.html'
+        return 'viewx/options.html'
 
     def get_add_url(self):
         """
@@ -322,7 +322,7 @@ class ListView(PermissionViewMixin, BaseViewMixin, ExportMixin, SingleTableView)
 
 class CreateView(PermissionViewMixin, BreadCrumbs, BaseViewMixin, generic.CreateView):
     title = 'Registrar'
-    template_name = 'generics/create.html'
+    template_name = 'viewx/create.html'
     permission_suffix = 'add'
 
     def get_success_url(self):
@@ -338,7 +338,7 @@ class CreateView(PermissionViewMixin, BreadCrumbs, BaseViewMixin, generic.Create
 
 class UpdateView(PermissionViewMixin, BreadCrumbs, BaseViewMixin, generic.UpdateView):
     title = 'Actualizar'
-    template_name = 'generics/create.html'
+    template_name = 'viewx/create.html'
     permission_suffix = 'change'
 
     def get_success_url(self):
@@ -357,7 +357,7 @@ class UpdateView(PermissionViewMixin, BreadCrumbs, BaseViewMixin, generic.Update
 
 class DeleteView(PermissionViewMixin, BreadCrumbs, BaseViewMixin, generic.DeleteView):
     title = 'Eliminar'
-    template_name = 'generics/delete.html'
+    template_name = 'viewx/delete.html'
     permission_suffix = 'delete'
 
     def get_success_url(self):
@@ -377,7 +377,7 @@ class DeleteView(PermissionViewMixin, BreadCrumbs, BaseViewMixin, generic.Delete
 
 class DetailView(PermissionViewMixin, BreadCrumbs, BaseViewMixin, generic.DetailView):
     title = 'Detalle'
-    template_name = 'generics/detail.html'
+    template_name = 'viewx/detail.html'
     permission_suffix = 'view'
 
     def get_context_data(self, **kwargs):

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from generics.views import (
+from viewx.views import (
     list_view,
     create_view,
     update_view,

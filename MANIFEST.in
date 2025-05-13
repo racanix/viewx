@@ -1,1 +1,1 @@
-recursive-include tnt_viewx/generics/templates *
+recursive-include viewx/templates *
