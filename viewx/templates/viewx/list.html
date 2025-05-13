@@ -1,0 +1,55 @@
+{% extends "generics/generic_base.html" %}
+{% load render_table from django_tables2 %}
+{% load django_tables2 %}
+{% load static %}
+{% block titulo_pagina %}{{ title }}{% endblock titulo_pagina %}
+{% block titulo %}
+    {{ title }}
+{% endblock %}
+
+{% block breadcrumbs %}
+    <li><span>{{ title }}</span></li>
+{% endblock breadcrumbs %}
+
+{% block contenido %}
+    {% include "generics/partials/messages.html" %}
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <header class="card-header">
+                    {% if add_url %}
+                        <a class="btn btn-primary btn-sm align-left" href="{{ add_url }}">
+                            <i class="fa-solid fa-add mr-7"></i>&nbsp;&nbsp;Nuevo registro
+                        </a>
+                    {% endif %}
+                    {% if allow_export %}
+                        <a class="btn btn-outline-success btn-sm align-right"
+                           href="{% querystring %}&export=csv">
+                            <i class="fa fa-file-excel"></i>&nbsp;&nbsp;Exportar
+                        </a>
+                    {% endif %}
+                </header>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                {% if subtitle %}
+                    <header class="card-header">
+                        <h2 class="card-title">
+                            {% block card_title %}
+                                Listado de registros
+                            {% endblock card_title %}
+                        </h2>
+                    </header>
+                {% endif %}
+                <div class="card-body">
+                    <div class="table table-bordered table-responsive table-striped">
+                        {% render_table table %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

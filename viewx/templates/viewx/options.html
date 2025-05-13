@@ -1,0 +1,23 @@
+<div class="btn-group">
+  {% if show_detail_btn %}
+    <a title="Detalle" href="
+        {% if url_detail_name %}{% url url_detail_name pk=record.id %}{% else %}{% url "detail_view" app model record.id %}{% endif %}"
+       class="btn btn-primary btn-sm">
+      <i class="fa fa-eye"></i>
+    </a>
+  {% endif %}
+  {% if show_update_btn %}
+    <a title="Editar" href="
+        {% if url_update_name %}{% url url_update_name pk=record.id %}{% else %}{% url "update_view" app model record.id %}{% endif %}"
+       class="btn btn-default btn-sm">
+      <i class="fa fa-pen"></i>
+    </a>
+  {% endif %}
+  {% if show_delete_btn %}
+    <a title="Eliminar" href="
+        {% if url_delete_name %}{% url url_delete_name pk=record.id %}{% else %}{% url "delete_view" app model record.id %}{% endif %}"
+       class="btn btn-danger btn-sm">
+      <i class="fa fa-trash"></i>
+    </a>
+  {% endif %}
+</div>

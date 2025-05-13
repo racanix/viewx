@@ -1,0 +1,20 @@
+<div class="form-group{% if field.errors %} has-danger{% endif %}">
+    <label class="{% if label_class %}{{ label_class }}{% endif %} control-label"
+           for="{{ field.id_for_label }}">
+        {{ field.label }}
+        {% if field.field.required %}
+            <span class="required">*</span>
+        {% endif %}:
+    </label>
+    {{ field }}
+    {% if field.help_text %}
+        <span class="help-block">{{ field.help_text|safe }}</span>
+    {% endif %}
+    {% if field.errors %}
+        <ul class="error-block">
+            {% for error in field.errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>

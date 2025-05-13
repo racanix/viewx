@@ -1,0 +1,62 @@
+{% extends "generics/generic_base.html" %}
+{% load static %}
+
+{% block titulo_pagina %}{{ title }}{% endblock titulo_pagina %}
+{% block titulo %}
+    {{ title }}
+{% endblock %}
+{% block contenido %}
+    <div class="row">
+        <div class="col-lg-6">
+            <form method="post" action="." enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+                {% for hidden_field in form.hidden_fields %}
+                    {{ hidden_field }}
+                {% endfor %}
+
+                <section class="card {% block card_style %}{% endblock %}">
+                    {% block card_header %}
+                        {% if subtitle %}
+                        <header class="card-header">
+                            <h2 class="card-title">{% block card_title %}{{ subtitle }}{% endblock %}</h2>
+                        </header>
+                        {% endif %}
+                    {% endblock %}
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        {% block card_body %}
+                            {% if form.errors %}
+                                <div class="alert alert-danger">
+                                    <p class="p-0 m-0">El formulario presenta errores,
+                                        favor de revisar.</p>
+                                </div>
+                            {% endif %}
+                            {% include "generics/partials/form.html" %}
+                        {% endblock %}
+                    </div>
+                    <footer class="card-footer">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                {% block card_footer %}
+                                    <button type="submit"
+                                            class="btn btn-sm btn-primary float-right">
+                                        Guardar
+                                    </button>
+                                    <button onclick="window.history.back();"
+                                            class="btn btn-sm btn-secondary float-right mr-2"
+                                            type="button">
+                                        &nbsp;Cancelar
+                                    </button>
+                                {% endblock %}
+                            </div>
+                        </div>
+                    </footer>
+                </section>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+    {{ form.media }}
+{% endblock js %}

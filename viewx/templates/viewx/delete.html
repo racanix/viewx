@@ -1,0 +1,40 @@
+{% extends "generics/generic_base.html" %}
+{% load static %}
+
+{% block titulo_pagina %}{{ title }}{% endblock titulo_pagina %}
+{% block titulo %}
+    {{ title }}
+{% endblock %}
+{% block contenido %}
+    <div class="row">
+        <div class="col-md-12">
+            <form method="post" action="." enctype="multipart/form-data">
+                {% csrf_token %}
+                {% for hidden_field in form.hidden_fields %}
+                    {{ hidden_field }}
+                {% endfor %}
+
+                <section class="card card-danger">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-trash"></i> Confirmación:</h2>
+                    </div>
+                    <div class="card-body">
+                    ¿Realmente está seguro de eliminar "{{ object }}" de forma permanente?
+
+                    {{ objects | unordered_list }}
+
+                    <div class="mt-5">
+                    {% block buttons %}
+                        <button type="submit" class="btn btn-sm btn-danger float-right btn-save--js">
+                            Sí. Eliminar</button>
+                        <button onclick="window.history.back();" class="btn btn-sm btn-default" type="button">
+                            Regresar</button>
+                    {% endblock %}
+                    </div>
+                    </div>
+                </section>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}
